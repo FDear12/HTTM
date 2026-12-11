@@ -1,0 +1,15 @@
+# Đã kiểm tra với Python 3.12, CUDA 12.8, Windows 11, GPU RTX 3050 Ti 4GB
+torch>=2.4            # cài bản CUDA theo https://pytorch.org
+transformers>=4.51    # cần cho Qwen3 / OLMo-2 (đã chạy với 5.9)
+accelerate
+datasets>=3.0
+sentence-transformers>=3.0
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+seaborn
+plotly
+streamlit>=1.40
+openai>=1.40          # tuỳ chọn: gpt-4o-mini / text-embedding-3-small

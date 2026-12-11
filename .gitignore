@@ -1,0 +1,37 @@
+# Bí mật — KHÔNG đẩy lên GitHub
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dữ liệu lớn / tải lại được
+data/raw/infinite-chats-taxonomy.jsonl
+data/embeddings/
+logs/
+
+# Tài liệu tham khảo của tác giả (link trong README, không phân phối lại)
+*.pdf
+references/original_repo/
+references/paper_text.txt
+
+# Office tạm
+~$*
+
+# Cấu hình công cụ cục bộ
+.claude/
+
+# Dữ liệu YouTube thô (chỉ commit danh sách video_id)
+data/raw/youtube_titles.jsonl
+
+# Kết quả chạy trực tiếp trong app (tạm, không commit)
+data/youtube/live_titles*.json
+data/youtube/trends_live.csv
+
+# Mẫu Word LNCS (tải từ Springer, không phân phối lại)
+splnproc2510*.docm
+
+# Báo cáo, slide, file nộp: nộp riêng, không đưa lên repo
+report/
