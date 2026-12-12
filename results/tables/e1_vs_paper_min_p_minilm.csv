@@ -1,0 +1,4 @@
+model,paper_model,paper_pct_gt_0.8,ours_pct_gt_0.8_raw,ours_pct_gt_0.8_paper_scale,paper_pct_0.9-1.0,ours_pct_gt_0.9_raw,ours_pct_gt_0.9_paper_scale
+qwen2.5-0.5b,Qwen/Qwen2.5-0.5B-Instruct,24.00,0.00,0.00,1.00,0.00,0.00
+qwen2.5-1.5b,Qwen/Qwen2.5-1.5B-Instruct,42.00,3.00,5.00,3.00,0.00,0.00
+qwen3-1.7b,Qwen/Qwen3-1.7B,74.00,62.00,69.00,44.00,22.00,31.00

@@ -1,0 +1,4 @@
+model,decoding,n_prompts,n_samples,mean_sim,median_sim,pct_gt_0.8,pct_gt_0.9,pct_gt_0.7,mean_sim_calibrated,pct_gt_0.8_paper_scale,pct_gt_0.9_paper_scale,pct_gt_0.7_paper_scale,mean_sim_paper_scale
+qwen2.5-0.5b,min_p,100,30,0.7687,0.7891,38.0000,0.0000,82.0000,0.5736,2.0000,0.0000,33.0000,0.6376
+qwen2.5-1.5b,min_p,100,30,0.7835,0.8096,55.0000,3.0000,82.0000,0.6011,8.0000,0.0000,50.0000,0.6609
+qwen3-1.7b,min_p,100,30,0.8872,0.9271,84.0000,63.0000,96.0000,0.7922,71.0000,37.0000,82.0000,0.8233

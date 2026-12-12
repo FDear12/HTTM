@@ -1,0 +1,4 @@
+model,mean_sim_top_p,pct_gt_0.8_top_p,pct_gt_0.8_paper_scale_top_p,mean_sim_min_p,pct_gt_0.8_min_p,pct_gt_0.8_paper_scale_min_p
+qwen2.5-0.5b,0.8185,66.0000,35.0000,0.7687,38.0000,2.0000
+qwen2.5-1.5b,0.8355,70.0000,50.0000,0.7835,55.0000,8.0000
+qwen3-1.7b,0.9124,91.0000,76.0000,0.8872,84.0000,71.0000
