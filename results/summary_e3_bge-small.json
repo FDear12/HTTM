@@ -1,0 +1,168 @@
+{
+  "embedder": "bge-small",
+  "random_pair_mean": 0.555963933467865,
+  "idea_threshold": 0.2,
+  "by_condition": [
+    {
+      "condition": "baseline",
+      "intra_sim": 0.91503745172963,
+      "intra_cal": 0.8086584521525095,
+      "distinct_2": 0.3325552203697379,
+      "n_ideas": 1.587878787878788,
+      "top_opening_share": 0.5288311688311688,
+      "unique_title_ratio": 0.7084848484848485
+    },
+    {
+      "condition": "diverse",
+      "intra_sim": 0.8688214479070722,
+      "intra_cal": 0.7045768081016129,
+      "distinct_2": 0.4860343123027947,
+      "n_ideas": 2.639393939393939,
+      "top_opening_share": 0.34895622895622896,
+      "unique_title_ratio": 0.9180808080808082
+    },
+    {
+      "condition": "persona",
+      "intra_sim": 0.8000858704249064,
+      "intra_cal": 0.5497795232346835,
+      "distinct_2": 0.6516283294360142,
+      "n_ideas": 6.584848484848485,
+      "top_opening_share": 0.2243222869084938,
+      "unique_title_ratio": 0.9839393939393939
+    }
+  ],
+  "wilcoxon_vs_baseline": {
+    "diverse": {
+      "mean_diff": -0.046216003822557854,
+      "pct_units_lower": 83.03030303030303,
+      "wilcoxon_p": 4.2492218301338555e-40,
+      "n": 330
+    },
+    "persona": {
+      "mean_diff": -0.11495158130472356,
+      "pct_units_lower": 98.7878787878788,
+      "wilcoxon_p": 1.1579891726958351e-55,
+      "n": 330
+    }
+  },
+  "inter_model_by_condition": {
+    "baseline": 0.8759645645907431,
+    "diverse": 0.823455672083479,
+    "persona": 0.7877261195399544
+  },
+  "idea_curve": [
+    {
+      "n_models": 1,
+      "baseline": 1.5878787878787881,
+      "diverse": 2.6393939393939396,
+      "persona": 6.584848484848485
+    },
+    {
+      "n_models": 2,
+      "baseline": 2.1711111111111108,
+      "diverse": 4.578888888888889,
+      "persona": 10.613333333333333
+    },
+    {
+      "n_models": 3,
+      "baseline": 2.7933333333333343,
+      "diverse": 6.446666666666667,
+      "persona": 13.674444444444443
+    },
+    {
+      "n_models": 4,
+      "baseline": 3.2988888888888885,
+      "diverse": 8.164444444444445,
+      "persona": 16.587777777777777
+    },
+    {
+      "n_models": 5,
+      "baseline": 3.706666666666666,
+      "diverse": 9.711111111111109,
+      "persona": 19.005555555555567
+    },
+    {
+      "n_models": 6,
+      "baseline": 4.188888888888888,
+      "diverse": 11.531111111111118,
+      "persona": 20.977777777777778
+    },
+    {
+      "n_models": 7,
+      "baseline": 4.682222222222222,
+      "diverse": 13.19,
+      "persona": 23.68888888888889
+    },
+    {
+      "n_models": 8,
+      "baseline": 5.172222222222222,
+      "diverse": 14.607777777777777,
+      "persona": 25.43
+    },
+    {
+      "n_models": 9,
+      "baseline": 5.481111111111113,
+      "diverse": 16.225555555555555,
+      "persona": 27.577777777777776
+    },
+    {
+      "n_models": 10,
+      "baseline": 5.909090909090909,
+      "diverse": 17.706060606060603,
+      "persona": 29.59393939393939
+    },
+    {
+      "n_models": 11,
+      "baseline": 6.233333333333333,
+      "diverse": 19.1,
+      "persona": 31.7
+    }
+  ],
+  "baseline_by_group": {
+    "niche": 0.9382181991230357,
+    "popular": 0.8817335296760905,
+    "trending": 0.9251606263897635
+  },
+  "top_openings": [
+    {
+      "opening": "how to",
+      "pct": 6.454545454545454
+    },
+    {
+      "opening": "electric cars",
+      "pct": 2.717171717171717
+    },
+    {
+      "opening": "smart rings",
+      "pct": 1.606060606060606
+    },
+    {
+      "opening": "remote work",
+      "pct": 1.606060606060606
+    },
+    {
+      "opening": "learn english",
+      "pct": 1.5353535353535352
+    },
+    {
+      "opening": "discover the",
+      "pct": 1.505050505050505
+    },
+    {
+      "opening": "pickleball for",
+      "pct": 1.4141414141414141
+    },
+    {
+      "opening": "restoring vintage",
+      "pct": 1.4141414141414141
+    },
+    {
+      "opening": "autumn mushroom",
+      "pct": 1.3636363636363635
+    },
+    {
+      "opening": "cold plunge",
+      "pct": 1.3636363636363635
+    }
+  ]
+}

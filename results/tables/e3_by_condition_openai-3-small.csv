@@ -1,0 +1,4 @@
+condition,intra_sim,intra_cal,distinct_2,n_ideas,top_opening_share,unique_title_ratio
+baseline,0.8155,0.7657,0.3326,6.6606,0.5288,0.7085
+diverse,0.7225,0.6477,0.4860,12.6182,0.3490,0.9181
+persona,0.6068,0.5008,0.6516,20.8333,0.2243,0.9839
