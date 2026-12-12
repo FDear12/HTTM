@@ -1,0 +1,5 @@
+model,paper_model,paper_pct_gt_0.8,ours_pct_gt_0.8_raw,ours_pct_gt_0.8_paper_scale,paper_pct_0.9-1.0,ours_pct_gt_0.9_raw,ours_pct_gt_0.9_paper_scale
+qwen2.5-0.5b,Qwen/Qwen2.5-0.5B-Instruct,24.00,23.00,27.00,1.00,0.00,0.00
+qwen2.5-1.5b,Qwen/Qwen2.5-1.5B-Instruct,42.00,41.00,44.00,3.00,2.00,2.00
+qwen3-1.7b,Qwen/Qwen3-1.7B,74.00,75.00,78.00,44.00,43.00,43.00
+gpt-4o-mini,gpt-4o-mini-2024-07-18,87.00,86.00,88.00,53.00,53.00,56.00
