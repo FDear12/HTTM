@@ -6,7 +6,7 @@
 | **Lớp học phần** | Các HTTM 22.10 |
 | **Nhóm** | 08 |
 | **Đơn vị** | Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng |
-| **Tên đề tài** | Tái lập và mở rộng bài báo *Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)* (Jiang et al., NeurIPS 2025) sang ý tưởng nội dung YouTube |
+| **Tên đề tài** | Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) |
 
 **Thành viên nhóm** (GitHub ID để theo dõi đóng góp code):
 
