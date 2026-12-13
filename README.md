@@ -1,6 +1,22 @@
 # 🐝 Artificial Hivemind ở mô hình nhỏ: tái lập và mở rộng sang ý tưởng nội dung YouTube
 
-Đồ án cuối kỳ môn **Các hệ thống thông minh**: tái lập một phần các thí nghiệm của bài báo
+| | |
+|---|---|
+| **Tên học phần** | Các hệ thống thông minh |
+| **Lớp học phần** | Các HTTM 22.10 |
+| **Nhóm** | 08 |
+| **Đơn vị** | Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng |
+| **Tên đề tài** | Tái lập và mở rộng bài báo *Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)* (Jiang et al., NeurIPS 2025) sang ý tưởng nội dung YouTube |
+
+**Thành viên nhóm** (GitHub ID để theo dõi đóng góp code):
+
+| Thành viên | MSSV | GitHub ID |
+|---|---|---|
+| Đỗ Nguyễn Hữu Nhân | 102220076 | [@FDear12](https://github.com/FDear12) |
+| Hồ Thanh Phú | 102220078 | [@threadfine5-cloud](https://github.com/threadfine5-cloud) |
+| Nguyễn Tuấn Huy | 102220066 | [@enlivosonyz](https://github.com/enlivosonyz) |
+
+Đồ án tái lập một phần các thí nghiệm của bài báo
 
 > Liwei Jiang et al. *Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)*.
 > NeurIPS 2025 (Datasets & Benchmarks, Oral). [arXiv:2510.22954](https://arxiv.org/abs/2510.22954) ·
@@ -9,14 +25,6 @@
 
 Toàn bộ code trong repo do nhóm tự viết. Code gốc của tác giả chỉ được đọc để làm đúng cách tính chỉ số (xem
 [references/RESEARCH_NOTES.md](references/RESEARCH_NOTES.md)).
-
-**Nhóm 08** · Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng
-
-| Thành viên | MSSV | GitHub | Phụ trách |
-|---|---|---|---|
-| Hồ Thanh Phú | 102220078 | [threadfine5-cloud](https://github.com/threadfine5-cloud) | Chuẩn bị dữ liệu và prompt, embedding và các chỉ số đo, E3 (tiêu đề YouTube), thử API OpenAI; lõi Hivemind Detector |
-| Nguyễn Tuấn Huy | 102220066 | [enlivosonyz](https://github.com/enlivosonyz) | E1 min-p, E5 (điểm mô hình so với điểm người), tổng hợp kết quả; rút từ khoá và Google Trends |
-| Đỗ Nguyễn Hữu Nhân | 102220076 | [FDear12](https://github.com/FDear12) | Khởi tạo dự án, bộ sinh văn bản (mô hình mở + OpenAI), E1–E2 so với bài gốc; app Hivemind Checker (4 tab), điểm cơ hội, sinh trực tiếp |
 
 **Nhật ký tiến độ theo ngày:** [DEVLOG.md](DEVLOG.md)
 
@@ -72,6 +80,8 @@ ck/
 │   ├── analyze_e3.py       ← E3 (+E4 nếu có dữ liệu YouTube)
 │   ├── youtube_collect.py  ← E4: thu thập tiêu đề YouTube thật (cần YOUTUBE_API_KEY)
 │   ├── e5_calibration.py   ← E5: perplexity / reward model vs điểm người
+│   ├── make_results_md.py  ← gom số liệu thành results/RESULTS.md
+│   ├── openai_probe.py     ← thử API OpenAI, ước tính chi phí
 │   └── hivemind.py         ← lõi "Hivemind Detector" cho app
 ├── youtube/
 │   ├── keywords.py         ← rút từ khoá 2–3 từ từ tiêu đề AI
@@ -101,11 +111,27 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
+copy .env.example .env      # rồi điền API_KEY nếu dùng mô hình OpenAI
 ```
 
 Không cần tài khoản Hugging Face: mọi mô hình và dữ liệu đều công khai, không bị khoá.
+Chỉ phần OpenAI (sinh bằng gpt-*, embedder text-embedding-3-small, sinh trực tiếp trong app) cần `API_KEY`.
+Phần lấy Google Trends cần thêm `pip install playwright` và trình duyệt Microsoft Edge.
 
-## 5. Chạy lại toàn bộ thí nghiệm
+## 5. Dữ liệu (dataset)
+
+| Dữ liệu | Nguồn | Trong repo |
+|---|---|---|
+| INFINITY-CHAT100 (100 truy vấn mở) | [Hugging Face – liweijiang](https://huggingface.co/collections/liweijiang/artificial-hivemind-6826e108da3260c02a1a2ec0) | `data/raw/infinite-chats-eval.jsonl`, `data/prompts/infinity_chat100.jsonl` |
+| Nhãn điểm người (cho E5) | Hugging Face, cùng bộ | `data/raw/infinite-chats-human-absolute.jsonl` |
+| 90 prompt tiêu đề YouTube (30 chủ đề × 3 cách hỏi) | nhóm tự tạo (`src/prepare_prompts.py`) | `data/prompts/creator_prompts.jsonl` |
+| Câu trả lời đã sinh của 11 mô hình | nhóm tự sinh | `data/generations/` (top-p, min-p, tiêu đề) |
+| Từ khoá và Google Trends của 30 chủ đề | nhóm tự rút và thu thập | `data/youtube/keywords.csv`, `data/youtube/trends.csv` |
+
+Toàn bộ dữ liệu cần để chạy lại phân tích và demo đã có sẵn trong repo, không cần tải thêm.
+`python -m src.prepare_prompts` tải lại dữ liệu gốc từ Hugging Face nếu muốn làm từ đầu.
+
+## 6. Chạy lại toàn bộ thí nghiệm
 
 ```powershell
 # 1) Chuẩn bị prompt (tải INFINITY-CHAT100 từ Hugging Face)
@@ -123,6 +149,7 @@ python -m src.embed --prompts creator_prompts --decoding top_p
 # 4) Phân tích → results/
 python -m src.analyze_e1e2
 python -m src.analyze_e3
+python -m src.make_results_md       # cập nhật results/RESULTS.md
 ```
 
 Tuỳ chọn:
@@ -144,28 +171,30 @@ python -m youtube.trends_fetch --refresh
 python -m src.youtube_collect --pages 2
 ```
 
-## 6. Demo
+## 7. Demo
 
 ```powershell
-streamlit run app/app.py --server.address localhost
+python -m streamlit run app/app.py --server.address localhost --server.headless true
 ```
+
+Mở http://localhost:8501 trên trình duyệt.
 
 - **Tab 1 – Kiểm tra ý tưởng AI:** chọn chủ đề → xem nhiều mô hình viết gì, heatmap độ giống, bản đồ PCA,
   **điểm Hivemind**, và **Diverse Picker** (mỗi cụm ý một đại diện). Chế độ "Dữ liệu có sẵn" không cần GPU.
 - **Tab 2 – Kiểm tra tiêu đề của bạn:** dán tiêu đề tự viết → điểm độc đáo so với "bầy" tiêu đề AI.
-- **Tab 3 – Kết quả thí nghiệm:** toàn bộ hình và bảng.
+- **Tab 3 – Kết quả thí nghiệm:** 4 hình chính (E1, E2, E3, E5) kèm giải thích, sau đó là hình bổ sung và các bảng CSV.
 - **Tab 4 – Cơ hội nội dung:** từ khoá trong tiêu đề AI, mức quan tâm trên Google Trends và điểm cơ hội
   (từ khoá ít bị AI lặp lại nhưng vẫn có người tìm).
 
 Chế độ "Dữ liệu có sẵn" dùng dữ liệu của cả 11 mô hình và không gọi API. Chế độ sinh trực tiếp chọn được
 mô hình cục bộ (cần GPU) hoặc mô hình OpenAI (cần `API_KEY` trong `.env`, tốn phí).
 
-## 7. Kết quả
+## 8. Kết quả
 
 Xem [results/RESULTS.md](results/RESULTS.md), file này được cập nhật sau mỗi lần chạy phân tích.
 
-## 8. Đạo đức và giấy phép dữ liệu
+## 9. Đạo đức và giấy phép dữ liệu
 
 - INFINITY-CHAT được tác giả công bố công khai trên Hugging Face. Repo này chỉ lưu bản sao 100 truy vấn eval và 750 nhãn người để chạy lại được.
-- Dữ liệu YouTube: repo chỉ chia sẻ `video_id` cùng script thu thập. Không phân phối lại nội dung thô, theo Điều khoản API của YouTube.
-- API key để trong `.env`, file này đã có trong `.gitignore`.
+- Repo không chứa tiêu đề YouTube thật (E4 chưa làm). Nếu thu thập sau này, chỉ chia sẻ `video_id` cùng script, không phân phối lại nội dung thô, theo Điều khoản API của YouTube.
+- API key để trong `.env`, file này đã có trong `.gitignore` và không được commit.
