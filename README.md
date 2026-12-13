@@ -1,4 +1,4 @@
-# 🐝 Artificial Hivemind ở mô hình nhỏ: tái lập và mở rộng sang ý tưởng nội dung YouTube
+# Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)
 
 | | |
 |---|---|
