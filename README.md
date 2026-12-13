@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Tên học phần** | Các hệ thống thông minh |
-| **Lớp học phần** | Các HTTM 22.10 |
+| **Lớp học phần** | 22.10 |
 | **Nhóm** | 08 |
 | **Đơn vị** | Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng |
 | **Tên đề tài** | Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) |
