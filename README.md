@@ -20,13 +20,7 @@
 
 > Liwei Jiang et al. *Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)*.
 > NeurIPS 2025 (Datasets & Benchmarks, Oral). [arXiv:2510.22954](https://arxiv.org/abs/2510.22954) ·
-> [Code gốc](https://github.com/liweijiang/artificial-hivemind) ·
-> [Dữ liệu INFINITY-CHAT](https://huggingface.co/collections/liweijiang/artificial-hivemind-6826e108da3260c02a1a2ec0)
 
-Toàn bộ code trong repo do nhóm tự viết. Code gốc của tác giả chỉ được đọc để làm đúng cách tính chỉ số (xem
-[references/RESEARCH_NOTES.md](references/RESEARCH_NOTES.md)).
-
-**Nhật ký tiến độ theo ngày:** [DEVLOG.md](DEVLOG.md)
 
 ---
 
